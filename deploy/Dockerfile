@@ -10,7 +10,11 @@ COPY public/ ./public/
 ENV BASE_PATH=/openai-privacy-demo/
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
+
+USER root
+RUN apk upgrade --no-cache
+USER 101
 LABEL org.opencontainers.image.source="https://github.com/montevive/openai-privacy-filter"
 LABEL org.opencontainers.image.description="Montevive Labs — OpenAI Privacy Filter browser demo + landing page"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
